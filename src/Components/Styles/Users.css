@@ -1,0 +1,876 @@
+/* Users.css - Telegram Style Modern Design */
+:root {
+  --primary: #0088cc;
+  --primary-dark: #0077b3;
+  --primary-light: #3399ff;
+  --secondary: #2ca5e0;
+  --bg-dark: #0f1b2d;
+  --bg-card: #1a2b3c;
+  --bg-item: #2a3b4c;
+  --bg-hover: #3a4b5c;
+  --text-primary: #ffffff;
+  --text-secondary: #a6b7d0;
+  --text-muted: #8a9bb2;
+  --border: #2d3e4f;
+  --border-light: #3d4e5f;
+  --success: #2ecc71;
+  --warning: #f1c40f;
+  --danger: #e74c3c;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --primary: #0088cc;
+    --primary-dark: #0077b3;
+    --primary-light: #3399ff;
+    --bg-dark: #f0f7ff;
+    --bg-card: #ffffff;
+    --bg-item: #f8fafc;
+    --bg-hover: #edf2f7;
+    --text-primary: #1a365d;
+    --text-secondary: #4a5568;
+    --text-muted: #718096;
+    --border: #e2e8f0;
+    --border-light: #edf2f7;
+  }
+}
+
+/* Container */
+.users-container {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #17212b;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.users-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #17212b;
+  pointer-events: none;
+}
+
+/* Header */
+.users-header {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.users-container h2 {
+  font-size: 26px;
+  font-weight: 700; /* Unbounded bold для заголовка */
+  color: #ffffff;
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  letter-spacing: -0.5px;
+  margin: 0 0 16px;
+  color: var(--text-primary);
+  position: relative;
+
+  display: inline-block;
+}
+
+.users-container h2::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 2px;
+}
+
+.users-subtitle {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Users List */
+.users-list {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+
+.users-list li {
+  background: var(--bg-item);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: var(--transition);
+  animation: slideIn 0.4s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.users-list li:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--primary);
+  background: var(--bg-hover);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* User Info */
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-email {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-email a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: var(--transition);
+  position: relative;
+  padding: 4px 0;
+}
+
+.user-email a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.user-email a:hover {
+  color: var(--primary-light);
+}
+
+.user-email a:hover::after {
+  width: 100%;
+}
+
+.user-id {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  font-family: "Monaco", "Consolas", monospace;
+}
+
+/* User Avatar (placeholder) */
+.user-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 20px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.user-avatar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Status Indicator */
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Actions Container */
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Buttons General */
+.users-container button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.users-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Add Friend Button */
+.users-container
+  button:not(:disabled):not(.btn-friend):not(.btn-accept):not(.btn-reject):not(
+    .btn-pending
+  ) {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 136, 204, 0.25);
+}
+
+.users-container
+  button:not(:disabled):not(.btn-friend):not(.btn-accept):not(.btn-reject):not(
+    .btn-pending
+  ):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 136, 204, 0.4);
+}
+
+.users-container
+  button:not(:disabled):not(.btn-friend):not(.btn-accept):not(.btn-reject):not(
+    .btn-pending
+  )::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.7s ease;
+}
+
+.users-container
+  button:not(:disabled):not(.btn-friend):not(.btn-accept):not(.btn-reject):not(
+    .btn-pending
+  ):hover::before {
+  left: 100%;
+}
+
+/* Pending Button */
+.btn-pending {
+  background: var(--warning);
+  color: #000;
+  opacity: 0.9;
+}
+
+.btn-pending:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* Friend Status */
+.btn-friend {
+  background: transparent;
+  color: var(--success);
+  border: 2px solid var(--success);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.btn-friend::before {
+  content: "✓";
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.btn-friend:hover {
+  background: rgba(46, 204, 113, 0.1);
+}
+
+/* Request Actions */
+.request-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-accept {
+  background: linear-gradient(135deg, var(--success), #27ae60);
+  color: white;
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.25);
+}
+
+.btn-accept:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+}
+
+.btn-reject {
+  background: linear-gradient(135deg, var(--danger), #c0392b);
+  color: white;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.25);
+}
+
+.btn-reject:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+}
+
+/* Empty State */
+.users-empty {
+  max-width: 400px;
+  margin: 80px auto;
+  text-align: center;
+  padding: 40px;
+  background: var(--bg-item);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.users-empty p {
+  color: var(--text-secondary);
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Loading Animation */
+.users-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Badges */
+.user-badges {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-online {
+  background: rgba(46, 204, 113, 0.15);
+  color: var(--success);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.badge-new {
+  background: rgba(52, 152, 219, 0.15);
+  color: var(--primary);
+  border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+/* Stats */
+.users-stats {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  padding: 20px;
+  background: var(--bg-item);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.stat-item {
+  flex: 1;
+}
+
+.stat-number {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 4px;
+  display: block;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .users-container {
+    padding: 20px 16px;
+  }
+
+  .users-list li {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .user-actions {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .users-container h2 {
+    font-size: 28px;
+  }
+
+  .request-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .users-container button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .users-stats {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .stat-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-item:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Animation delays for list items */
+.users-list li:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.users-list li:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.users-list li:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.users-list li:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.users-list li:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.users-list li:nth-child(6) {
+  animation-delay: 0.6s;
+}
+.users-list li:nth-child(7) {
+  animation-delay: 0.7s;
+}
+.users-list li:nth-child(8) {
+  animation-delay: 0.8s;
+}
+.users-list li:nth-child(9) {
+  animation-delay: 0.9s;
+}
+.users-list li:nth-child(10) {
+  animation-delay: 1s;
+}
+
+/* Current User Info */
+.current-user-info {
+  margin: 24px auto;
+  max-width: 400px;
+}
+
+.current-user-card {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: white;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.current-user-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+
+.current-user-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 600;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.current-user-details {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.current-user-details h3 {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.current-user-details p {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.current-user-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+}
+
+.current-user-stats span {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/* Empty state adjustment */
+.users-empty p {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+/* Friend item styling */
+.friend-item {
+  border-left: 4px solid var(--success) !important;
+  position: relative;
+}
+
+.friend-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, rgba(46, 204, 113, 0.05), transparent);
+  pointer-events: none;
+  border-radius: var(--radius);
+}
+
+.badge-friend {
+  background: rgba(46, 204, 113, 0.15) !important;
+  color: var(--success) !important;
+  border: 1px solid rgba(46, 204, 113, 0.3) !important;
+}
+
+/* Friend actions container */
+.friend-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+/* Remove friend button */
+.btn-remove-friend {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--danger), #c0392b);
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.25);
+}
+
+.btn-remove-friend:hover {
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 4px 16px rgba(231, 76, 60, 0.4);
+}
+
+.btn-remove-friend:active {
+  transform: scale(0.95) rotate(90deg);
+}
+
+/* Button adjustments */
+.btn-add {
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--secondary)
+  ) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(0, 136, 204, 0.25) !important;
+}
+
+.btn-add:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0, 136, 255, 0.4) !important;
+}
+
+/* Friend button adjustments */
+.btn-friend {
+  background: linear-gradient(135deg, var(--success), #27ae60) !important;
+  color: white !important;
+  border: none !important;
+  padding: 10px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn-friend::before {
+  content: "✓" !important;
+  font-weight: bold !important;
+  font-size: 16px !important;
+}
+
+.btn-friend::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  ) !important;
+  transition: left 0.7s ease !important;
+}
+
+.btn-friend:hover::after {
+  left: 100% !important;
+}
+
+.btn-friend:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4) !important;
+  background: linear-gradient(135deg, var(--success), #2ecc71) !important;
+}
+
+/* Animation for friend removal */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.user-item.removing {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+/* Confirmation modal (для будущего использования) */
+.confirmation-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.confirmation-content {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 30px;
+  max-width: 400px;
+  width: 90%;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+
+/* Tooltip для кнопки удаления */
+.btn-remove-friend::before {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  background: var(--bg-dark);
+  color: white;
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 10;
+  border: 1px solid var(--border);
+}
+
+.btn-remove-friend:hover::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-8px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .friend-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-remove-friend {
+    width: 100%;
+    border-radius: 8px;
+    height: 36px;
+    margin-top: 8px;
+  }
+
+  .btn-remove-friend:hover {
+    transform: translateY(-2px) !important;
+  }
+}

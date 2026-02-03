@@ -1,0 +1,389 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&display=swap");
+
+:root {
+  --bg: #0a0e12;
+  --bg-secondary: #0f1419;
+  --panel: #141b22;
+  --panel-hover: #1a2229;
+  --border: #1f2937;
+  --border-light: #2d3748;
+  --text: #f0f2f5;
+  --text-dim: #8b95a0;
+  --text-darker: #6b7580;
+  --bubble-own: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --bubble-peer: #1e2530;
+  --bubble-own-light: #3b82f6;
+  --bubble-own-shadow: rgba(37, 99, 235, 0.3);
+  --avatar-own: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  --avatar-peer: #2a3441;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+}
+
+/* Общие */
+html,
+body,
+#root {
+  height: 100%;
+  background: var(--bg);
+  font-family:
+    "Unbounded",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Обёртка */
+.chat-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Шапка */
+.chat-header {
+  padding: 18px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  text-align: center;
+}
+
+.chat-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.3;
+}
+
+/* Сообщения */
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-secondary) 100%);
+  scroll-behavior: smooth;
+}
+
+/* Кастомный скроллбар */
+.chat-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-body::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.chat-body::-webkit-scrollbar-thumb:hover {
+  background: var(--text-darker);
+}
+
+/* Пустые состояния */
+.chat-empty,
+.chat-loading,
+.chat-error {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--text-dim);
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+
+.chat-error {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+/* Ряд */
+.msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Стороны */
+.msg-row.theirs {
+  justify-content: flex-start;
+}
+.msg-row.mine {
+  justify-content: flex-end;
+}
+
+/* Аватар */
+.msg-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.msg-avatar:hover {
+  transform: scale(1.05);
+}
+
+.msg-row.theirs .msg-avatar {
+  background: var(--avatar-peer);
+  border: 2px solid var(--border-light);
+}
+
+.msg-row.mine .msg-avatar {
+  background: var(--avatar-own);
+  border: 2px solid rgba(37, 99, 235, 0.4);
+}
+
+/* Пузырь */
+.msg-bubble {
+  max-width: min(75%, 650px);
+  padding: 14px 18px;
+  border-radius: 20px;
+  line-height: 1.5;
+  font-size: 15px;
+  word-break: break-word;
+  white-space: pre-wrap;
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Цвета */
+.msg-row.theirs .msg-bubble {
+  background: var(--bubble-peer);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.msg-row.mine .msg-bubble {
+  background: var(--bubble-own);
+  color: #fff;
+  box-shadow:
+    0 4px 12px var(--bubble-own-shadow),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover эффекты */
+.msg-bubble:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.msg-row.theirs .msg-bubble:hover {
+  background: var(--panel-hover);
+  border-color: var(--border-light);
+}
+
+.msg-row.mine .msg-bubble:hover {
+  box-shadow:
+    0 6px 16px var(--bubble-own-shadow),
+    0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Текст и время */
+.msg-content {
+  margin-bottom: 6px;
+  letter-spacing: 0.1px;
+}
+
+.msg-meta {
+  font-size: 11px;
+  color: var(--text-darker);
+  text-align: right;
+  opacity: 0.8;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.msg-row.mine .msg-meta {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Telegram-подобные хвостики */
+.msg-row.mine .msg-bubble {
+  border-top-right-radius: 4px;
+}
+
+.msg-row.theirs .msg-bubble {
+  border-top-left-radius: 4px;
+}
+
+/* Футер с формой */
+footer {
+  padding: 16px 20px;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+footer form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+footer textarea {
+  flex: 1;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  resize: none;
+  min-height: 48px;
+  max-height: 120px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+footer textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: var(--bg);
+}
+
+footer button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+footer button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+footer button:active {
+  transform: translateY(0);
+}
+
+/* Адаптив */
+@media (max-width: 600px) {
+  .chat-body {
+    padding: 16px 12px;
+    gap: 14px;
+  }
+
+  .msg-bubble {
+    max-width: 85%;
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+
+  .msg-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .chat-header {
+    padding: 16px 18px;
+    font-size: 16px;
+  }
+
+  footer {
+    padding: 12px 16px;
+  }
+
+  footer textarea {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+
+  footer button {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+
+/* Анимации */
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.msg-bubble[data-new="true"] {
+  animation: fadeInUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Плавное появление при загрузке */
+.chat-wrap {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

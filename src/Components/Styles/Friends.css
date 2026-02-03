@@ -1,0 +1,286 @@
+.friends-container {
+  background-color: #0e1621;
+  min-height: 100vh;
+  padding: 24px 16px;
+  font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  max-width: 520px;
+  margin: 0 auto;
+  color: #ffffff;
+}
+
+.friends-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #17212b;
+}
+
+.friends-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.friends-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: #a5b2bf;
+}
+
+.friends-loading {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 16px;
+  color: #a5b2bf;
+}
+
+.friends-empty {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 16px;
+  color: #a5b2bf;
+  border: 2px dashed #17212b;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+
+.friends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.friend-item {
+  background: #17212b;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #182533;
+  transition: background-color 0.2s ease;
+}
+
+.friend-item:hover {
+  background: #182533;
+}
+
+.friend-avatar-container {
+  flex-shrink: 0;
+}
+.avatar-container {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 20px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.avatar-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.friend-avatar-placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2196f3, #21cbf3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+  border: 2px solid rgba(33, 150, 243, 0.3);
+}
+
+.friend-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.invite-friend-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  margin-left: 10px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+}
+
+.invite-friend-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.invite-friend-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.invite-friend-btn:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+.friend-name {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-email {
+  font-size: 13px;
+  color: #a5b2bf;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-friend-btn {
+  background-color: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.delete-friend-btn:hover {
+  background-color: #ff2222;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 68, 68, 0.25);
+}
+
+.delete-friend-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(255, 68, 68, 0.2);
+}
+
+.delete-friend-btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 480px) {
+  .friends-container {
+    padding: 16px 12px;
+  }
+
+  .friend-item {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .friend-avatar,
+  .friend-avatar-placeholder {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .friend-name {
+    font-size: 16px;
+  }
+
+  .delete-friend-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+/* Анимация загрузки */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.friends-loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Анимация появления элементов */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.friend-item {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Плавное удаление элемента */
+.friend-item-removing {
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}

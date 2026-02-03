@@ -1,0 +1,368 @@
+/* home.css - Telegram-like стиль */
+
+.twitterLayout {
+  min-height: 100vh;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, sans-serif;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #17212b;
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.header {
+  padding: 24px 20px;
+  background: #0e1621;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  font-size: 26px;
+  font-weight: 700; /* Unbounded bold для заголовка */
+  color: #ffffff;
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  letter-spacing: -0.5px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.postsContainer {
+  padding: 8px 0;
+}
+
+.post {
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  background: transparent;
+}
+
+.post:hover {
+  background: rgba(255, 255, 255, 0.03);
+  transform: translateX(4px);
+}
+
+.post:last-child {
+  border-bottom: none;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(0, 136, 204, 0.3);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: all 0.3s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+  border-color: #0088cc;
+  box-shadow: 0 0 0 4px rgba(0, 136, 204, 0.2);
+}
+
+.userDetails {
+  flex: 1;
+}
+
+.userNames {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.username {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.username:hover {
+  color: #0088cc;
+  text-decoration: underline;
+}
+
+.separator {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.timestamp {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.postContent {
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 18px 0;
+  padding: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.hashtag {
+  color: #0088cc;
+  background: rgba(0, 136, 204, 0.1);
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: inline;
+}
+
+.hashtag:hover {
+  background: rgba(0, 136, 204, 0.2);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  gap: 32px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.actionButton::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.actionButton:hover::before {
+  opacity: 1;
+}
+
+.actionButton:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.commentButton:hover {
+  background: rgba(29, 155, 240, 0.1);
+  color: #1d9bf0;
+}
+
+.likeButton:hover {
+  background: rgba(249, 24, 128, 0.1);
+  color: #f91880;
+}
+
+.likeButton.active {
+  color: #f91880;
+}
+
+.likeButton.active .iconContainer {
+  animation: likePop 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes likePop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.actionButton:hover .iconContainer {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.actionCount {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Анимация появления постов */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.post {
+  animation: fadeInUp 0.4s ease forwards;
+  opacity: 0;
+}
+
+.post:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.post:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.post:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.post:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.post:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.post:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+/* Стили для скроллбара */
+.postsContainer::-webkit-scrollbar {
+  width: 8px;
+}
+
+.postsContainer::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.postsContainer::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0088cc, #00b5cc);
+  border-radius: 4px;
+}
+
+.postsContainer::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00b5cc, #0088cc);
+}
+
+/* Адаптивность */
+@media (max-width: 640px) {
+  .twitterLayout {
+    padding: 12px;
+  }
+
+  .container {
+    border-radius: 20px;
+  }
+
+  .header {
+    padding: 20px 16px;
+  }
+
+  .header h2 {
+    font-size: 22px;
+  }
+
+  .post {
+    padding: 16px;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .actions {
+    gap: 24px;
+  }
+
+  .actionButton {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+
+/* Эффект свечения при наведении на пост */
+.post::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(0, 136, 204, 0.1),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.post:hover::after {
+  opacity: 1;
+}

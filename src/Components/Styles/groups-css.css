@@ -1,0 +1,372 @@
+/* Основные стили Telegram-like */
+
+/* Сброс стилей для консистентности */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0e1621;
+  color: #e3e3e3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  line-height: 1.4;
+  min-height: 100vh;
+}
+
+/* Основной контейнер групп */
+.groups-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #0e1621;
+}
+
+/* Боковое меню */
+.sidebar-menu {
+  width: 70px;
+  background-color: #0e1621;
+  border-right: 1px solid #1e2c3a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.menu-icon {
+  width: 40px;
+  height: 40px;
+  background-color: #2b5278;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menu-icon:hover {
+  background-color: #3a6da0;
+  transform: scale(1.05);
+}
+
+.menu-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: #ffffff;
+}
+
+/* Основное содержимое */
+.groups-content {
+  flex: 1;
+  display: flex;
+}
+
+/* Панель списка групп */
+.groups-sidebar {
+  width: 350px;
+  background-color: #17212b;
+  border-right: 1px solid #1e2c3a;
+  overflow-y: auto;
+}
+
+/* Область открытой группы */
+.group-details {
+  flex: 1;
+  background-color: #0e1621;
+  padding: 20px;
+}
+
+/* Заголовок */
+.groups-header {
+  padding: 20px;
+  border-bottom: 1px solid #1e2c3a;
+}
+
+.groups-title {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.groups-subtitle {
+  color: #6b7b8d;
+  font-size: 14px;
+}
+
+/* Кнопка создания группы */
+.create-group-btn {
+  background-color: #2b5278;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.create-group-btn:hover {
+  background-color: #3a6da0;
+  transform: translateY(-1px);
+}
+
+.create-group-btn:active {
+  transform: translateY(0);
+}
+
+/* Форма создания группы */
+.create-group-form {
+  background-color: #17212b;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 20px;
+  border: 1px solid #1e2c3a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.form-title {
+  color: #ffffff;
+  font-size: 18px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.form-input {
+  width: 100%;
+  background-color: #1e2c3a;
+  border: 1px solid #2b5278;
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #ffffff;
+  font-size: 14px;
+  margin-bottom: 15px;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #3a6da0;
+  box-shadow: 0 0 0 2px rgba(59, 109, 160, 0.2);
+}
+
+.form-input::placeholder {
+  color: #6b7b8d;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cancel-btn {
+  background-color: transparent;
+  color: #6b7b8d;
+  border: 1px solid #1e2c3a;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+}
+
+.cancel-btn:hover {
+  background-color: #1e2c3a;
+  color: #ffffff;
+}
+
+.submit-btn {
+  background-color: #2b5278;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+}
+
+.submit-btn:hover {
+  background-color: #3a6da0;
+}
+
+/* Секции групп */
+.section-container {
+  margin: 20px;
+  background-color: #17212b;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1e2c3a;
+}
+
+.section-header {
+  background-color: #1e2c3a;
+  padding: 15px 20px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Карточка группы */
+.groups-list {
+  padding: 10px;
+}
+
+.group-card {
+  background-color: #1e2c3a;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+  border-left: 4px solid #2b5278;
+  cursor: pointer;
+}
+
+.group-card:hover {
+  background-color: #253447;
+  transform: translateX(2px);
+}
+
+.group-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.group-date {
+  color: #6b7b8d;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.group-members-count {
+  background-color: #2b5278;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.group-name {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.group-description {
+  color: #a8b9cc;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+.group-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.join-btn {
+  background-color: #2b5278;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.join-btn:hover {
+  background-color: #3a6da0;
+}
+
+.leave-btn {
+  background-color: transparent;
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.leave-btn:hover {
+  background-color: rgba(255, 107, 107, 0.1);
+}
+
+/* Состояние открытой группы */
+.group-open-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #6b7b8d;
+  font-size: 16px;
+  text-align: center;
+  padding: 40px;
+}
+
+.group-open-placeholder-icon {
+  width: 80px;
+  height: 80px;
+  background-color: #1e2c3a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+/* Прокрутка */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e1621;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b5278;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a6da0;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .groups-content {
+    flex-direction: column;
+  }
+
+  .groups-sidebar {
+    width: 100%;
+    height: 50vh;
+  }
+
+  .sidebar-menu {
+    width: 60px;
+  }
+}

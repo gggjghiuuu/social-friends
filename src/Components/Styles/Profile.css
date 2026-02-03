@@ -1,0 +1,615 @@
+/* Базовые стили Telegram с шрифтами Montserrat и Unbounded */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Unbounded:wght@300;400;500;600;700&display=swap");
+
+.tg-profile {
+  min-height: 100dvh;
+  padding: 20px;
+  color: #e6e6e6;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.tg-profile-panel {
+  width: 100%;
+  max-width: 800px;
+  background-color: #17212b;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 1px solid #1e2a38;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tg-profile-header {
+  padding: 20px 24px;
+  background-color: #0e1621;
+  border-bottom: 1px solid #1e2a38;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tg-profile-title {
+  font-size: 26px;
+  font-weight: 700; /* Unbounded bold для заголовка */
+  color: #ffffff;
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.tg-profile-info {
+  padding: 24px;
+  background-color: #17212b;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tg-info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  background-color: #1e2a38;
+  border-radius: 10px;
+  border: 1px solid #25303d;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tg-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tg-info-label {
+  font-size: 13px;
+  color: #6b7b8d;
+  font-weight: 600; /* Montserrat semi-bold */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: "Unbounded", sans-serif;
+  font-size: 12px;
+}
+
+.tg-info-value {
+  font-size: 15px;
+  color: #ffffff;
+  font-weight: 400; /* Montserrat regular */
+  word-break: break-all;
+  padding: 8px 0;
+  line-height: 1.5;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Форма редактирования */
+.tg-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  background-color: #1e2a38;
+  border-radius: 10px;
+  border: 1px solid #25303d;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tg-form-input {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #0e1621;
+  border: 1px solid #25303d;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 15px;
+  font-family: "Montserrat", sans-serif;
+  transition: all 0.2s ease;
+  font-weight: 400;
+}
+
+.tg-form-input:focus {
+  outline: none;
+  border-color: #2b5278;
+  box-shadow: 0 0 0 2px rgba(43, 82, 120, 0.2);
+}
+
+.tg-form-input::placeholder {
+  color: #6b7b8d;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.tg-file-input-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tg-file-input-wrapper input[type="file"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.tg-file-input-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background-color: #2b5278;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600; /* Montserrat semi-bold */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: "Montserrat", sans-serif;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.tg-file-input-label:hover {
+  background-color: #3a6592;
+  transform: translateY(-1px);
+}
+
+/* Карточка профиля */
+.tg-profile-card {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  background-color: #1e2a38;
+  border-radius: 12px;
+  border: 1px solid #25303d;
+  margin-top: 20px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tg-avatar-container {
+  flex-shrink: 0;
+  position: relative;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tg-avatar-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2b5278;
+  background-color: #0e1621;
+}
+
+.tg-avatar-placeholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2b5278, #182533);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+  border: 3px solid #2b5278;
+  font-family: "Unbounded", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tg-profile-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tg-name {
+  font-size: 28px;
+  font-weight: 700; /* Montserrat bold */
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: -0.3px;
+}
+
+.tg-username {
+  font-size: 17px;
+  color: #2b5278;
+  font-weight: 600; /* Montserrat semi-bold */
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.tg-bio {
+  font-size: 15px;
+  color: #a0aec0;
+  line-height: 1.6;
+  margin: 8px 0 0 0;
+  padding: 12px 0;
+  border-top: 1px solid #25303d;
+  border-bottom: 1px solid #25303d;
+  font-weight: 400;
+  font-family: "Montserrat", sans-serif;
+  font-style: italic;
+}
+
+.tg-ids-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 16px;
+  background-color: #0e1621;
+  border-radius: 8px;
+  border: 1px solid #25303d;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tg-id-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  font-family: "Montserrat", sans-serif;
+  line-height: 1.5;
+}
+
+.tg-id-label {
+  color: #6b7b8d;
+  min-width: 60px;
+  font-weight: 600; /* Montserrat semi-bold */
+  font-family: "Unbounded", sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.tg-id-value {
+  color: #ffffff;
+  word-break: break-all;
+  font-weight: 400;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Кнопки */
+.tg-actions-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  font-family: "Unbounded", sans-serif;
+}
+
+.tg-btn {
+  padding: 13px 26px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600; /* Unbounded semi-bold для кнопок */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-family: "Unbounded", sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.tg-btn-primary {
+  background-color: #2b5278;
+  color: white;
+}
+
+.tg-btn-primary:hover {
+  background-color: #3a6592;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(43, 82, 120, 0.3);
+}
+
+.tg-btn-secondary {
+  background-color: #182533;
+  color: white;
+  font-weight: 500;
+}
+
+.tg-btn-secondary:hover {
+  background-color: #1e2a38;
+  transform: translateY(-2px);
+}
+
+.tg-btn-danger {
+  background-color: #dc3545;
+  color: white;
+  font-weight: 500;
+}
+
+.tg-btn-danger:hover {
+  background-color: #e74c5c;
+  transform: translateY(-2px);
+}
+
+.tg-btn-link {
+  background-color: transparent;
+  color: #2b5278;
+  text-decoration: none;
+  padding: 12px 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  border: 2px solid #2b5278;
+}
+
+.tg-btn-link:hover {
+  background-color: rgba(43, 82, 120, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Анимации */
+@keyframes tgFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tg-profile-panel {
+  animation: tgFadeIn 0.3s ease-out;
+}
+
+/* Состояния загрузки */
+.tg-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.tg-loading::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #2b5278;
+  animation: tgSpin 1s linear infinite;
+  margin-left: 8px;
+}
+
+@keyframes tgSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Уведомления и ошибки */
+.tg-error-message {
+  background-color: rgba(220, 53, 69, 0.1);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  color: #dc3545;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.tg-success-message {
+  background-color: rgba(40, 167, 69, 0.1);
+  border: 1px solid rgba(40, 167, 69, 0.3);
+  color: #28a745;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Улучшения для шрифтов */
+.tg-profile * {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Специфичные настройки для заголовков */
+.tg-profile h1,
+.tg-profile h2,
+.tg-profile h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Улучшение читаемости текста */
+.tg-profile p,
+.tg-profile span,
+.tg-profile div {
+  letter-spacing: 0.01em;
+}
+
+/* Оптимизация для мобильных */
+@media (max-width: 768px) {
+  .tg-profile {
+    padding: 15px;
+  }
+
+  .tg-profile-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .tg-profile-meta {
+    align-items: center;
+  }
+
+  .tg-actions-row {
+    justify-content: center;
+  }
+
+  .tg-ids-container {
+    align-items: center;
+  }
+
+  .tg-id-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .tg-name {
+    font-size: 24px;
+  }
+
+  .tg-username {
+    font-size: 15px;
+  }
+
+  .tg-btn {
+    font-size: 14px;
+    padding: 12px 20px;
+  }
+
+  .tg-profile-title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tg-profile-header {
+    padding: 16px;
+  }
+
+  .tg-profile-title {
+    font-size: 20px;
+  }
+
+  .tg-profile-info {
+    padding: 16px;
+  }
+
+  .tg-profile-card {
+    padding: 20px;
+  }
+
+  .tg-avatar-image,
+  .tg-avatar-placeholder {
+    width: 100px;
+    height: 100px;
+  }
+
+  .tg-name {
+    font-size: 22px;
+  }
+
+  .tg-username {
+    font-size: 14px;
+  }
+
+  .tg-bio {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .tg-actions-row {
+    flex-direction: column;
+  }
+
+  .tg-btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+
+  .tg-info-value {
+    font-size: 14px;
+  }
+
+  .tg-form-input {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+
+  .tg-info-label {
+    font-size: 11px;
+    letter-spacing: 0.7px;
+  }
+}
+
+/* Улучшение контрастности для текста */
+.tg-info-value,
+.tg-name,
+.tg-id-value {
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+}
+
+/* Плавные переходы для текста */
+.tg-profile * {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Градиенты для акцентов */
+.tg-btn-primary {
+  background: linear-gradient(135deg, #2b5278, #3a6592);
+}
+
+.tg-btn-danger {
+  background: linear-gradient(135deg, #dc3545, #e74c5c);
+}
+
+/* Эффекты для кнопок при нажатии */
+.tg-btn:active {
+  transform: translateY(0);
+}
+
+/* Стили для ссылок */
+.tg-btn-link {
+  transition: all 0.2s ease;
+}
+
+/* Улучшение визуальной иерархии */
+.tg-profile-header {
+  border-bottom: 2px solid #2b5278;
+}
+
+/* Минимальная ширина для контейнера на очень маленьких экранах */
+@media (max-width: 320px) {
+  .tg-profile {
+    padding: 10px;
+  }
+
+  .tg-profile-panel {
+    border-radius: 10px;
+  }
+
+  .tg-profile-card {
+    padding: 16px;
+  }
+
+  .tg-avatar-image,
+  .tg-avatar-placeholder {
+    width: 85px;
+    height: 85px;
+  }
+}
